@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Blackjack Trainer</title>
-<meta name="claude:search" content="A blackjack trainer with a 6-deck shoe where dealt cards stay out until the reshuffle. It grades every decision against perfect basic strategy with surrender, shows a Hi-Lo count you can hide, applies true-count deviations and recommends your bet. Green casino felt, a $1,000 bankroll and accuracy stats.">
+<meta name="description" content="Blackjack trainer: 6-deck shoe, perfect basic strategy with surrender, Hi-Lo count, deviations and bet spread.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -551,8 +551,7 @@ function boot(d){
   if(d&&d.S&&(d.S.hands?.n||0)>=(S.hands.n||0))S={...fresh(),...d.S};
   loadShoe();render();paintPane();
 }
-window.claude?.hot?.snapshot?.(()=>{if(R.phase==='bet'||R.phase==='over')saveShoe();return{S}});
-window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+boot();
 window.__BJ={best,hv,get S(){return S},set S(v){S=v},tc,act,deal,insurance,get R(){return R},get shoe(){return shoe}};
 }
 </script>
